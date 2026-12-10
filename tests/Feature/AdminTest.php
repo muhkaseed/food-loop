@@ -230,11 +230,11 @@ class AdminTest extends TestCase
     {
         $cat = Category::create(['name' => 'Camilan', 'slug' => 'camilan']);
         $tenant = $this->makeTenant();
-        $product = $this->makeProduct($tenant, $cat); // diskon 5000
+        $product = $this->makeProduct($tenant, $cat); 
 
-        $this->makeOrder($tenant, $product, 'completed', 'paid', 2);   // 10.000 lunas, 2 item terjual
-        $this->makeOrder($tenant, $product, 'completed', 'paid', 1);   //  5.000 lunas, 1 item terjual
-        $this->makeOrder($tenant, $product, 'pending', 'unpaid', 3);   // belum dibayar -> bukan pendapatan
+        $this->makeOrder($tenant, $product, 'completed', 'paid', 2);   
+        $this->makeOrder($tenant, $product, 'completed', 'paid', 1);   
+        $this->makeOrder($tenant, $product, 'pending', 'unpaid', 3);   
         $this->makeOrder($tenant, $product, 'cancelled', 'rejected', 4);
 
         $this->actingAs($this->admin);
@@ -257,7 +257,7 @@ class AdminTest extends TestCase
         $order->forceFill(['created_at' => now()->subMonths(3)])->save();
 
         $this->actingAs($this->admin);
-        $this->assertSame(0, $this->get('/admin/reports')->viewData('totalOrders')); // bulan ini kosong
+        $this->assertSame(0, $this->get('/admin/reports')->viewData('totalOrders')); 
         $from = now()->subMonths(4)->toDateString();
         $to = now()->subMonths(2)->toDateString();
         $this->assertSame(1, $this->get("/admin/reports?from={$from}&to={$to}")->viewData('totalOrders'));
