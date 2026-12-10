@@ -7,10 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Membatasi halaman berdasarkan role. Contoh pemakaian di route: ->middleware('role:admin')
- * Juga memastikan akun yang di-suspend langsung dikeluarkan.
- */
 class EnsureRole
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response
