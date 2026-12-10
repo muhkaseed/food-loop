@@ -125,7 +125,6 @@ class DemoOrderSeeder extends Seeder
         ]);
     }
 
-    /** Gambar PNG sederhana sebagai contoh bukti pembayaran. */
     private function proofImage(): string
     {
         $img = imagecreatetruecolor(360, 240);
